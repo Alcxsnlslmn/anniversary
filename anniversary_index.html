@@ -1,3 +1,20 @@
+Your latest GitHub screenshot shows the exact reason no song is heard even when unmuted: the audio file in your repo is still named **`Four_Foot_Eleven.mp3`**, while the HTML looks for **`song.mp3`** (so the browser gets a 404 on the audio track). Your `video_1.mp4` photobooth clip (the black-and-white heart-pose loop) is already in the repo.
+
+Below is the **complete updated HTML** with:
+
+* **Audio fallback support:** Tries `song.mp3` first and automatically falls back to `Four_Foot_Eleven.mp3` (so it works immediately without forcing a rename, though renaming to `song.mp3` is still cleanest).
+* **Full-page looping background video:** `video_1.mp4` runs fixed behind the page (`autoplay loop muted playsinline`), softly tinted with a rose-blush overlay so the glass cards and text stay easy to read.
+
+
+
+### Quick Repo Check Before Scanning
+
+* Because your file is still `anniversary_index.html`, the GitHub Pages URL is `[https://alcxsnlslmn.github.io/anniversary/anniversary_index.html](https://alcxsnlslmn.github.io/anniversary/anniversary_index.html)` (unless you rename it to `index.html` for `/anniversary/`).
+
+
+* Confirm **Settings → Pages** is enabled on `main` `/ (root)` and wait for **Actions** to finish after pasting.
+
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -31,13 +48,35 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fecdd3 100%);
+            background: #2a0a14;
             color: #4c0519;
             min-height: 100vh;
             overflow-x: hidden;
         }
         .serif-font {
             font-family: 'Playfair Display', serif;
+        }
+        /* Fixed looping background video */
+        .bg-video-wrap {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bg-video-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(35%) contrast(1.05) brightness(0.72);
+        }
+        .bg-video-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(255, 241, 242, 0.72) 0%, rgba(255, 228, 230, 0.65) 55%, rgba(254, 205, 211, 0.72) 100%);
+            backdrop-filter: blur(2px);
         }
         /* Floating hearts animation */
         @keyframes floatUp {
@@ -47,16 +86,16 @@
         }
         .floating-heart {
             position: fixed;
-            color: rgba(244, 63, 94, 0.4);
+            color: rgba(244, 63, 94, 0.45);
             animation: floatUp 6s linear infinite;
             z-index: 0;
             pointer-events: none;
         }
         /* Custom card glassmorphism */
         .glass-card {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.86);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.65);
         }
         /* Pulse glow */
         @keyframes pulseGlow {
@@ -70,9 +109,18 @@
 </head>
 <body class="relative selection:bg-rose-200 selection:text-deepBerry">
 
-    <!-- Background Music Audio Element -->
+    <!-- Looping Background Photobooth Clip -->
+    <div class="bg-video-wrap" aria-hidden="true">
+        <video id="bg-video" autoplay loop muted playsinline preload="auto">
+            <source src="video_1.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="bg-video-overlay" aria-hidden="true"></div>
+
+    <!-- Background Music Audio Element (song.mp3 with Four_Foot_Eleven.mp3 fallback) -->
     <audio id="bg-music" loop preload="metadata">
         <source src="song.mp3" type="audio/mpeg">
+        <source src="Four_Foot_Eleven.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Background Floating Hearts Container -->
@@ -103,21 +151,18 @@
 
         <!-- 1. Welcome Screen / Hero Section -->
         <section class="text-center space-y-6 pt-6">
-            <div class="inline-block bg-white/80 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider text-romanticPink uppercase shadow-sm border border-rose-200">
+            <div class="inline-block bg-white/85 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider text-romanticPink uppercase shadow-sm border border-rose-200">
                 Happy 1st Anniversary, Alyangka! ❤️
             </div>
             <h1 class="serif-font text-4xl sm:text-6xl md:text-7xl font-bold text-deepBerry leading-tight">
                 One Year of You & Me
             </h1>
-            <p class="max-w-xl mx-auto text-base md:text-lg text-rose-900/80 leading-relaxed font-light">
+            <p class="max-w-xl mx-auto text-base md:text-lg text-rose-950/85 leading-relaxed font-normal bg-white/65 backdrop-blur-sm px-5 py-3 rounded-2xl">
                 From locking eyes quietly at the gym to the 8-year gap fading away... This little digital corner is dedicated entirely to you, your beautiful vibe, and every little detail I adore.
             </p>
             <div class="pt-4 flex flex-wrap justify-center gap-4">
                 <a href="#letter" class="bg-romanticPink hover:bg-rose-600 text-white font-medium px-6 py-3 rounded-full shadow-lg shadow-romanticPink/30 transition transform hover:-translate-y-0.5">
                     Read My Anniversary Letter <i class="fa-solid fa-envelope-open-heart ml-2"></i>
-                </a>
-                <a href="#moment" class="bg-white hover:bg-rose-50 text-deepBerry border border-rose-200 font-medium px-6 py-3 rounded-full shadow-sm transition">
-                    Watch Our Clip <i class="fa-solid fa-film ml-2"></i>
                 </a>
                 <a href="#reasons" class="bg-white hover:bg-rose-50 text-deepBerry border border-rose-200 font-medium px-6 py-3 rounded-full shadow-sm transition">
                     Reasons I Love You <i class="fa-solid fa-arrow-down ml-2"></i>
@@ -137,35 +182,18 @@
                 <h2 class="serif-font text-2xl md:text-3xl font-bold text-deepBerry">Where It All Began</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-rose-950/90 leading-relaxed text-sm md:text-base">
-                <div class="space-y-4 bg-white/50 p-6 rounded-2xl border border-rose-100">
+                <div class="space-y-4 bg-white/60 p-6 rounded-2xl border border-rose-100">
                     <h3 class="font-semibold text-deepBerry flex items-center"><i class="fa-solid fa-eye text-romanticPink mr-2"></i> The Gym & The Shy Glance</h3>
                     <p>
                         We got to know each other at the gym. Back then, you had no idea my eyes were already fixated on you from afar. I was so shy and hesitant, so I finally gathered the courage to text you and get to know you.
                     </p>
                 </div>
-                <div class="space-y-4 bg-white/50 p-6 rounded-2xl border border-rose-100">
+                <div class="space-y-4 bg-white/60 p-6 rounded-2xl border border-rose-100">
                     <h3 class="font-semibold text-deepBerry flex items-center"><i class="fa-solid fa-shield-heart text-romanticPink mr-2"></i> Overcoming Insecurities</h3>
                     <p>
                         Things didn't go quite as planned at first—I wasn't ready to fall in love again right away. Yet as my feelings deepened, despite our 8-year age gap and my own doubts, you accepted and loved all of me unconditionally.
                     </p>
                 </div>
-            </div>
-        </section>
-
-        <!-- 2b. Photobooth Clip Section -->
-        <section id="moment" class="glass-card rounded-3xl p-6 md:p-10 shadow-xl border border-rose-200 space-y-5">
-            <div class="text-center space-y-2">
-                <div class="inline-flex items-center space-x-2 text-romanticPink text-sm font-semibold bg-rose-100 px-4 py-1 rounded-full">
-                    <i class="fa-solid fa-camera-retro"></i> <span>Photobooth Memory</span>
-                </div>
-                <h2 class="serif-font text-2xl md:text-3xl font-bold text-deepBerry">Our Favorite Little Frame</h2>
-                <p class="text-xs md:text-sm text-rose-800/75">Still my favorite 6 seconds with you.</p>
-            </div>
-            <div class="max-w-2xl mx-auto rounded-2xl overflow-hidden border border-rose-200 bg-black shadow-lg">
-                <video id="anniversary-clip" class="w-full h-auto block" autoplay loop muted playsinline controls preload="metadata">
-                    <source src="video_1.mp4" type="video/mp4">
-                    Your browser doesn't support video playback.
-                </video>
             </div>
         </section>
 
@@ -178,7 +206,7 @@
                 <h2 class="serif-font text-3xl font-bold text-deepBerry">My Aly,</h2>
             </div>
 
-            <article class="bg-white/80 p-6 md:p-10 rounded-2xl border border-rose-100 shadow-inner space-y-5 text-sm md:text-base text-rose-950/90 leading-relaxed">
+            <article class="bg-white/85 p-6 md:p-10 rounded-2xl border border-rose-100 shadow-inner space-y-5 text-sm md:text-base text-rose-950/90 leading-relaxed">
                 <p class="font-serif italic text-deepBerry text-lg">Happy 1st Anniversary.</p>
                 <p>
                     Looking back at December 19 last year, it still amazes me how something that started so quietly at the gym turned into the best year of my life. We’ve had our share of differences, busy schedules, sacrifices, and misunderstandings to work through—but if the past 365 days proved anything, it’s that no matter what comes our way, I will always choose you.
@@ -206,7 +234,7 @@
         <section id="reasons" class="space-y-6">
             <div class="text-center space-y-2">
                 <h2 class="serif-font text-3xl font-bold text-deepBerry">Why I Fall For You Every Day</h2>
-                <p class="text-sm md:text-base text-rose-900/80">Click through the cards to see the little details that make you completely irreplaceable.</p>
+                <p class="text-sm md:text-base text-rose-950/85">Click through the cards to see the little details that make you completely irreplaceable.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="cards-grid">
@@ -256,32 +284,32 @@
                 <p class="text-xs md:text-sm text-rose-800/70">From our gym beginnings to holding your hand through every storm.</p>
             </div>
 
-            <div class="bg-white/70 p-6 md:p-8 rounded-2xl border border-rose-100 space-y-6 text-sm md:text-base text-rose-950/90 leading-relaxed font-light">
+            <div class="bg-white/75 p-6 md:p-8 rounded-2xl border border-rose-100 space-y-6 text-sm md:text-base text-rose-950/90 leading-relaxed font-light">
                 <p class="italic font-serif text-deepBerry">
                     "A year ago, I used to just watch you from afar at the gym—too shy to say anything, wondering if someone like you would ever look twice at a guy like me while carrying my own doubts and insecurities about my cleft. When I finally mustered the courage to text you, things didn't go the way I originally planned, and I wasn't ready to fall in love again just yet. But as the days passed and my feelings deepened, you showed me what real acceptance looks like. Despite our 8-year age gap, your doubts about your height, teeth, or weight, and all of my flaws, you stayed—and you loved all of me."
                 </p>
                 <div class="border-t border-rose-200 pt-6 space-y-4">
                     <h3 class="font-bold text-deepBerry text-lg serif-font">Today, on our first anniversary, this is my promise to you:</h3>
                     <ul class="space-y-3">
-                        <li class="flex items-start bg-rose-50/60 p-4 rounded-xl border border-rose-100">
+                        <li class="flex items-start bg-rose-50/70 p-4 rounded-xl border border-rose-100">
                             <span class="text-romanticPink mr-3 text-lg"><i class="fa-solid fa-shield-heart"></i></span>
                             <div>
                                 <strong class="text-deepBerry">I promise to be your brake</strong> when things go too fast and you are overstimulated or overwhelmed, serving as your calm anchor when the world feels like too much.
                             </div>
                         </li>
-                        <li class="flex items-start bg-rose-50/60 p-4 rounded-xl border border-rose-100">
+                        <li class="flex items-start bg-rose-50/70 p-4 rounded-xl border border-rose-100">
                             <span class="text-romanticPink mr-3 text-lg"><i class="fa-solid fa-bolt"></i></span>
                             <div>
                                 <strong class="text-deepBerry">I promise to match your dedication</strong>—supporting you as you study hard and chase every single one of your goals.
                             </div>
                         </li>
-                        <li class="flex items-start bg-rose-50/60 p-4 rounded-xl border border-rose-100">
+                        <li class="flex items-start bg-rose-50/70 p-4 rounded-xl border border-rose-100">
                             <span class="text-romanticPink mr-3 text-lg"><i class="fa-solid fa-heart"></i></span>
                             <div>
                                 <strong class="text-deepBerry">I promise to love your fire and soothe your storms</strong>—holding you close when you're fierce and mad, and always remembering how soft and golden your heart is underneath.
                             </div>
                         </li>
-                        <li class="flex items-start bg-rose-50/60 p-4 rounded-xl border border-rose-100">
+                        <li class="flex items-start bg-rose-50/70 p-4 rounded-xl border border-rose-100">
                             <span class="text-romanticPink mr-3 text-lg"><i class="fa-solid fa-eye"></i></span>
                             <div>
                                 <strong class="text-deepBerry">I promise to look past every mirror doubt</strong> and remind you every day why you are completely beautiful to me.
@@ -305,7 +333,7 @@
                 <p class="text-xs md:text-sm text-rose-800/70">Inspired by your story, our gym moments, and the way you accepted every part of me.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm md:text-base text-rose-950/90 bg-white/60 p-6 md:p-8 rounded-2xl border border-rose-100 leading-relaxed font-light">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm md:text-base text-rose-950/90 bg-white/70 p-6 md:p-8 rounded-2xl border border-rose-100 leading-relaxed font-light">
                 <div class="space-y-4">
                     <p class="font-serif italic text-deepBerry font-semibold text-lg">Verse 1</p>
                     <p>
@@ -354,7 +382,7 @@
         </section>
 
         <!-- Footer -->
-        <footer class="text-center py-8 text-xs md:text-sm text-rose-900/60 space-y-2">
+        <footer class="text-center py-8 text-xs md:text-sm text-rose-950/75 bg-white/60 backdrop-blur-sm rounded-2xl space-y-2">
             <p>Made with endless love for Alyangka on our 1st Anniversary ❤️</p>
             <p>© 2026 • Forever & Always</p>
         </footer>
@@ -377,6 +405,7 @@
     <!-- JavaScript for Interactivity & Audio -->
     <script>
         const bgMusic = document.getElementById('bg-music');
+        const bgVideo = document.getElementById('bg-video');
         const musicToggleBtn = document.getElementById('music-toggle-btn');
         const musicIcon = document.getElementById('music-icon');
         const musicLabel = document.getElementById('music-label');
@@ -386,6 +415,12 @@
         bgMusic.volume = 0.45;
         bgMusic.muted = false;
         musicToggleBtn.disabled = false;
+
+        function ensureBackgroundVideoPlaying() {
+            if (!bgVideo) return;
+            bgVideo.muted = true;
+            bgVideo.play().catch(() => {});
+        }
 
         function setMusicStatus(text) {
             if (!musicStatus) return;
@@ -418,7 +453,7 @@
             } catch (err) {
                 updateMusicUI(false);
                 if (bgMusic.error) {
-                    setMusicStatus(`Audio error ${bgMusic.error.code} — check song.mp3`);
+                    setMusicStatus(`Audio error ${bgMusic.error.code} — check MP3`);
                 } else if (showHintOnBlock) {
                     setMusicStatus('Tap anywhere for sound');
                 }
@@ -438,6 +473,7 @@
         }
 
         function unlockAudioOnce() {
+            ensureBackgroundVideoPlaying();
             if (userPaused || !bgMusic.paused) return;
             tryPlayMusic(false).then((started) => {
                 if (started) {
@@ -448,6 +484,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            ensureBackgroundVideoPlaying();
             tryPlayMusic(true);
         });
 
@@ -459,7 +496,7 @@
         bgMusic.addEventListener('error', () => {
             const code = bgMusic.error ? bgMusic.error.code : '?';
             updateMusicUI(false);
-            setMusicStatus(`Audio error ${code} — check song.mp3`);
+            setMusicStatus(`Audio error ${code} — check MP3`);
         });
 
         // Floating background hearts generator
@@ -558,3 +595,5 @@
     </script>
 </body>
 </html>
+
+```
