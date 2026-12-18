@@ -72,7 +72,7 @@
 
     <!-- Background Music Audio Element -->
     <audio id="bg-music" loop preload="metadata">
-        <source src="song.mp3" type="audio/mpeg">
+        <source src="Four_Foot_Eleven.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Background Floating Hearts Container -->
@@ -117,7 +117,7 @@
                     Explore Reasons I Love You <i class="fa-solid fa-arrow-down ml-2"></i>
                 </a>
                 <a href="#lyrics" onclick="startMusicOnFirstInteraction()" class="bg-white hover:bg-rose-50 text-deepBerry border border-rose-200 font-medium px-6 py-3 rounded-full shadow-sm transition">
-                    Read Our Song Lyrics <i class="fa-solid fa-music ml-2"></i>
+                    Read Our Four_Foot_Eleven Lyrics <i class="fa-solid fa-music ml-2"></i>
                 </a>
             </div>
         </section>
@@ -369,7 +369,7 @@
             } catch (err) {
                 updateMusicUI(false);
                 const code = bgMusic.error ? ` (code ${bgMusic.error.code})` : '';
-                setMusicStatus(`Can't play song.mp3${code}`);
+                setMusicStatus(`Can't play Four_Foot_Eleven.mp3${code}`);
             }
         }
 
@@ -393,7 +393,7 @@
         bgMusic.addEventListener('error', () => {
             const code = bgMusic.error ? bgMusic.error.code : '?';
             updateMusicUI(false);
-            setMusicStatus(`Audio error ${code} — check song.mp3`);
+            setMusicStatus(`Audio error ${code} — check Four_Foot_Eleven.mp3`);
         });
 
         // Floating background hearts generator
