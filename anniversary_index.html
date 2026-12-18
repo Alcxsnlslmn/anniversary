@@ -1,3 +1,10 @@
+Here is the full updated `index.html` to paste into your `Alcxsnlslmn/anniversary` repository—it includes:
+
+* **Non-repetitive vows** (trimmed cleft/weight phrasing)
+* **Your full "Happy 1st Anniversary, my Aly." letter** in its own dedicated card so it's actually on the page
+* **Autoplay attempt on load + first-tap-anywhere unlock** for `song.mp3` (respecting manual pause)
+
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -72,7 +79,7 @@
 
     <!-- Background Music Audio Element -->
     <audio id="bg-music" loop preload="metadata">
-        <source src="Four_Foot_Eleven.mp3" type="audio/mpeg">
+        <source src="song.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Background Floating Hearts Container -->
@@ -113,16 +120,19 @@
                 From locking eyes quietly at the gym to the 8-year gap fading away... This little digital corner is dedicated entirely to you, your beautiful vibe, and every little detail I adore.
             </p>
             <div class="pt-4 flex flex-wrap justify-center gap-4">
-                <a href="#reasons" onclick="startMusicOnFirstInteraction()" class="bg-romanticPink hover:bg-rose-600 text-white font-medium px-6 py-3 rounded-full shadow-lg shadow-romanticPink/30 transition transform hover:-translate-y-0.5">
-                    Explore Reasons I Love You <i class="fa-solid fa-arrow-down ml-2"></i>
+                <a href="#letter" class="bg-romanticPink hover:bg-rose-600 text-white font-medium px-6 py-3 rounded-full shadow-lg shadow-romanticPink/30 transition transform hover:-translate-y-0.5">
+                    Read My Anniversary Letter <i class="fa-solid fa-envelope-open-heart ml-2"></i>
                 </a>
-                <a href="#lyrics" onclick="startMusicOnFirstInteraction()" class="bg-white hover:bg-rose-50 text-deepBerry border border-rose-200 font-medium px-6 py-3 rounded-full shadow-sm transition">
-                    Read Our Four_Foot_Eleven Lyrics <i class="fa-solid fa-music ml-2"></i>
+                <a href="#reasons" class="bg-white hover:bg-rose-50 text-deepBerry border border-rose-200 font-medium px-6 py-3 rounded-full shadow-sm transition">
+                    Reasons I Love You <i class="fa-solid fa-arrow-down ml-2"></i>
+                </a>
+                <a href="#lyrics" class="bg-white hover:bg-rose-50 text-deepBerry border border-rose-200 font-medium px-6 py-3 rounded-full shadow-sm transition">
+                    Read Our Song Lyrics <i class="fa-solid fa-music ml-2"></i>
                 </a>
             </div>
         </section>
 
-        <!-- 2. Memory Lane / Our Story Section (Gym Backstory & Acceptance) -->
+        <!-- 2. Memory Lane / Our Story Section -->
         <section class="glass-card rounded-3xl p-6 md:p-10 shadow-xl border border-white/80 space-y-6">
             <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 rounded-full bg-romanticPink/10 flex items-center justify-center text-romanticPink">
@@ -134,42 +144,66 @@
                 <div class="space-y-4 bg-white/50 p-6 rounded-2xl border border-rose-100">
                     <h3 class="font-semibold text-deepBerry flex items-center"><i class="fa-solid fa-eye text-romanticPink mr-2"></i> The Gym & The Shy Glance</h3>
                     <p>
-                        We got to know each other at the gym. Back then, you had no idea my eyes were already fixated on you from afar. I was so shy and hesitant. I just loved your vibe, so I finally gathered the courage to chat with you and get to know you.
+                        We got to know each other at the gym. Back then, you had no idea my eyes were already fixated on you from afar. I was so shy and hesitant, so I finally gathered the courage to text you and get to know you.
                     </p>
                 </div>
                 <div class="space-y-4 bg-white/50 p-6 rounded-2xl border border-rose-100">
                     <h3 class="font-semibold text-deepBerry flex items-center"><i class="fa-solid fa-shield-heart text-romanticPink mr-2"></i> Overcoming Insecurities</h3>
                     <p>
-                        Things didn't go quite as planned at first. I wasn't ready to fall in love again, carrying my own insecurities about my cleft and not feeling handsome. Yet, as my feelings deepened, despite the 8-year age gap and my doubts, you accepted and loved all of me unconditionally.
+                        Things didn't go quite as planned at first—I wasn't ready to fall in love again right away. Yet as my feelings deepened, despite our 8-year age gap and my own doubts, you accepted and loved all of me unconditionally.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- 3. Interactive 'Reasons Why I Love You' Cards / Slider -->
+        <!-- 3. Dedicated Anniversary Letter Section -->
+        <section id="letter" class="glass-card rounded-3xl p-6 md:p-10 shadow-xl border border-rose-200 space-y-6">
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center space-x-2 text-romanticPink text-sm font-semibold bg-rose-100 px-4 py-1 rounded-full">
+                    <i class="fa-solid fa-heart"></i> <span>For You, Aly</span>
+                </div>
+                <h2 class="serif-font text-3xl font-bold text-deepBerry">Happy 1st Anniversary, my Aly.</h2>
+            </div>
+
+            <div class="bg-white/75 p-6 md:p-8 rounded-2xl border border-rose-100 space-y-5 text-sm md:text-base text-rose-950/90 leading-relaxed">
+                <p>
+                    Looking back at December 19 last year, it still amazes me how something that started so simply at the gym turned into the best year of my life. We’ve had our share of differences, busy schedules, sacrifices, and misunderstandings to work through—but if the past 365 days proved anything, it’s that no matter what comes our way, I will always choose you.
+                </p>
+                <p>
+                    I know I’m not always the most poetic guy, so for me, loving you has always been about showing up: picking you up on Saturdays, cooking for you, helping tidy up, making sure you’re cared for through nursing school, and building a future where you never have to worry. Even when you feel stretched thin, I see how much heart you carry, and being in your corner is the easiest decision I’ve made.
+                </p>
+                <p>
+                    Thank you for your patience, warmth, trust, and love through every season of this past year. I still feel a quiet awe getting to stand beside you—you’ve become my peace, my favorite part of every week, and the person I want next to me for whatever’s ahead.
+                </p>
+                <p>
+                    Red roses stand for deep love, respect, admiration, commitment, and the courage to stay through every sacrifice. Every stem I’m giving you today is my promise that I’m here, I’m committed, and I’ll keep choosing us.
+                </p>
+                <p class="font-serif italic text-deepBerry font-semibold pt-2">
+                    One year down, and I’m grateful for every day we get to build together. Happy 1st Anniversary, Aly. I love you, always.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. Interactive 'Reasons Why I Love You' Cards -->
         <section id="reasons" class="space-y-6">
             <div class="text-center space-y-2">
                 <h2 class="serif-font text-3xl font-bold text-deepBerry">Why I Fall For You Every Day</h2>
                 <p class="text-sm md:text-base text-rose-900/80">Click through the cards to see the little details that make you completely irreplaceable.</p>
             </div>
 
-            <!-- Card Carousel / Interactive Tabs -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="cards-grid">
-                <!-- Card 1 -->
                 <div onclick="openReasonModal(0)" class="glass-card cursor-pointer rounded-2xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 border border-rose-200/60 group">
                     <div class="text-romanticPink text-2xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-ruler-vertical"></i></div>
                     <h3 class="font-bold text-lg text-deepBerry mb-1">4'11 & Little Details</h3>
-                    <p class="text-xs text-rose-800/80 line-clamp-2">You worry about your height, teeth, and weight, but I find every single detail of you irresistibly attractive.</p>
+                    <p class="text-xs text-rose-800/80 line-clamp-2">Every quiet glance, smile, and little detail that makes you unmistakably you.</p>
                     <span class="text-xs text-romanticPink font-semibold mt-3 inline-block">Read More →</span>
                 </div>
-                <!-- Card 2 -->
                 <div onclick="openReasonModal(1)" class="glass-card cursor-pointer rounded-2xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 border border-rose-200/60 group">
                     <div class="text-romanticPink text-2xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-bolt"></i></div>
                     <h3 class="font-bold text-lg text-deepBerry mb-1">Brilliant Mind & Focus</h3>
                     <p class="text-xs text-rose-800/80 line-clamp-2">Impatient, studies so hard, goal-oriented, with a fast-moving, vibrant ADHD spark that lights up your world.</p>
                     <span class="text-xs text-romanticPink font-semibold mt-3 inline-block">Read More →</span>
                 </div>
-                <!-- Card 3 -->
                 <div onclick="openReasonModal(2)" class="glass-card cursor-pointer rounded-2xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 border border-rose-200/60 group">
                     <div class="text-romanticPink text-2xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-heart-pulse"></i></div>
                     <h3 class="font-bold text-lg text-deepBerry mb-1">Fierce Yet Soft-Hearted</h3>
@@ -179,7 +213,7 @@
             </div>
         </section>
 
-        <!-- 4. Interactive Love Meter / Heart Explosion Game -->
+        <!-- 5. Interactive Love Meter / Heart Explosion Game -->
         <section class="glass-card rounded-3xl p-8 shadow-xl text-center space-y-6 border border-rose-200 relative overflow-hidden pulse-glow">
             <div class="max-w-lg mx-auto space-y-4">
                 <span class="text-3xl text-romanticPink animate-bounce inline-block"><i class="fa-solid fa-face-smiles-hearts"></i></span>
@@ -190,13 +224,11 @@
                 <button onclick="triggerLoveExplosion()" class="bg-gradient-to-r from-rose-500 to-romanticPink hover:from-rose-600 hover:to-rose-700 text-white font-bold px-8 py-4 rounded-full shadow-lg shadow-romanticPink/40 transition transform active:scale-95 text-base md:text-lg">
                     <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Measure My Love For Aly
                 </button>
-                <div id="love-message-box" class="hidden mt-6 p-4 bg-white/80 rounded-2xl border border-rose-200 text-deepBerry font-medium text-sm md:text-base animate-fade-in">
-                    <!-- Dynamic Love Quote -->
-                </div>
+                <div id="love-message-box" class="hidden mt-6 p-4 bg-white/80 rounded-2xl border border-rose-200 text-deepBerry font-medium text-sm md:text-base animate-fade-in"></div>
             </div>
         </section>
 
-        <!-- 5. Dedicated Vows Section (Featuring your exact vow & brake quote) -->
+        <!-- 6. Dedicated Vows Section (Trimmed & Non-Repetitive) -->
         <section class="glass-card rounded-3xl p-6 md:p-10 shadow-xl border border-rose-200 space-y-8">
             <div class="text-center space-y-2">
                 <div class="inline-flex items-center space-x-2 text-romanticPink text-sm font-semibold bg-rose-100 px-4 py-1 rounded-full">
@@ -208,11 +240,10 @@
 
             <div class="bg-white/70 p-6 md:p-8 rounded-2xl border border-rose-100 space-y-6 text-sm md:text-base text-rose-950/90 leading-relaxed font-light">
                 <p class="italic font-serif text-deepBerry">
-                    "A year ago, I used to just watch you from afar at the gym—too shy to say anything, wondering if someone like you would ever look twice at a guy like me, dealing with my own doubts and insecurities about my cleft. When I finally mustered the courage to text you, things didn't go the way I originally planned. I wasn't ready to fall in love again, not yet. But as the days passed, and as my feelings deepened for you, you showed me what real acceptance looks like. Despite our 8-year age gap, despite your doubts about your height, your teeth, or your weight, and despite all my own flaws, you stayed. You loved all of me."
+                    "A year ago, I used to just watch you from afar at the gym—too shy to say anything, wondering if someone like you would ever look twice at a guy like me while carrying my own doubts and insecurities about my cleft. When I finally mustered the courage to text you, things didn't go the way I originally planned, and I wasn't ready to fall in love again just yet. But as the days passed and my feelings deepened, you showed me what real acceptance looks like. Despite our 8-year age gap, your doubts about your height, teeth, or weight, and all of my flaws, you stayed—and you loved all of me."
                 </p>
                 <div class="border-t border-rose-200 pt-6 space-y-4">
                     <h3 class="font-bold text-deepBerry text-lg serif-font">Today, on our first anniversary, this is my promise to you:</h3>
-                    
                     <ul class="space-y-3">
                         <li class="flex items-start bg-rose-50/60 p-4 rounded-xl border border-rose-100">
                             <span class="text-romanticPink mr-3 text-lg"><i class="fa-solid fa-shield-heart"></i></span>
@@ -235,7 +266,7 @@
                         <li class="flex items-start bg-rose-50/60 p-4 rounded-xl border border-rose-100">
                             <span class="text-romanticPink mr-3 text-lg"><i class="fa-solid fa-eye"></i></span>
                             <div>
-                                <strong class="text-deepBerry">I promise to look past every single mirror doubt you have</strong>, and remind you every day why I find every detail of you—from your 4'11 height to the way you look at me—so completely beautiful.
+                                <strong class="text-deepBerry">I promise to look past every mirror doubt</strong> and remind you every day why you are completely beautiful to me.
                             </div>
                         </li>
                     </ul>
@@ -246,7 +277,7 @@
             </div>
         </section>
 
-        <!-- 6. Dedicated Lyrics Section (One Direction Vibe) -->
+        <!-- 7. Dedicated Lyrics Section -->
         <section id="lyrics" class="glass-card rounded-3xl p-6 md:p-10 shadow-xl border border-rose-200 space-y-8">
             <div class="text-center space-y-2">
                 <div class="inline-flex items-center space-x-2 text-romanticPink text-sm font-semibold bg-rose-100 px-4 py-1 rounded-full">
@@ -325,15 +356,14 @@
         </div>
     </div>
 
-    <!-- JavaScript for Interactivity -->
+    <!-- JavaScript for Interactivity & Audio -->
     <script>
-        // Background Music Controls
         const bgMusic = document.getElementById('bg-music');
         const musicToggleBtn = document.getElementById('music-toggle-btn');
         const musicIcon = document.getElementById('music-icon');
         const musicLabel = document.getElementById('music-label');
         const musicStatus = document.getElementById('music-status');
-        let musicStartedOnce = false;
+        let userPaused = false;
 
         bgMusic.volume = 0.45;
         bgMusic.muted = false;
@@ -358,42 +388,60 @@
             }
         }
 
-        async function playMusic() {
+        async function tryPlayMusic(showHintOnBlock = false) {
             bgMusic.muted = false;
             bgMusic.volume = 0.45;
             try {
                 if (bgMusic.readyState === 0) bgMusic.load();
                 await bgMusic.play();
-                musicStartedOnce = true;
+                userPaused = false;
                 updateMusicUI(true);
+                return true;
             } catch (err) {
                 updateMusicUI(false);
-                const code = bgMusic.error ? ` (code ${bgMusic.error.code})` : '';
-                setMusicStatus(`Can't play Four_Foot_Eleven.mp3${code}`);
+                if (bgMusic.error) {
+                    setMusicStatus(`Audio error ${bgMusic.error.code} — check song.mp3`);
+                } else if (showHintOnBlock) {
+                    setMusicStatus('Tap anywhere for sound');
+                }
+                return false;
             }
         }
 
         function toggleMusic() {
             if (bgMusic.paused) {
-                playMusic();
+                userPaused = false;
+                tryPlayMusic(true);
             } else {
+                userPaused = true;
                 bgMusic.pause();
                 updateMusicUI(false);
             }
         }
 
-        function startMusicOnFirstInteraction() {
-            if (!musicStartedOnce && bgMusic.paused) {
-                playMusic();
-            }
+        function unlockAudioOnce() {
+            if (userPaused || !bgMusic.paused) return;
+            tryPlayMusic(false).then((started) => {
+                if (started) {
+                    document.removeEventListener('pointerdown', unlockAudioOnce);
+                    document.removeEventListener('keydown', unlockAudioOnce);
+                }
+            });
         }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            tryPlayMusic(true);
+        });
+
+        document.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+        document.addEventListener('keydown', unlockAudioOnce);
 
         bgMusic.addEventListener('play', () => updateMusicUI(true));
         bgMusic.addEventListener('pause', () => updateMusicUI(false));
         bgMusic.addEventListener('error', () => {
             const code = bgMusic.error ? bgMusic.error.code : '?';
             updateMusicUI(false);
-            setMusicStatus(`Audio error ${code} — check Four_Foot_Eleven.mp3`);
+            setMusicStatus(`Audio error ${code} — check song.mp3`);
         });
 
         // Floating background hearts generator
@@ -418,8 +466,8 @@
         const reasonData = [
             {
                 icon: '<i class="fa-solid fa-ruler-vertical"></i>',
-                title: "Your Petite Height & Sweetest Details",
-                text: "At 4'11 with no freckles, you sometimes feel insecure about your teeth and weight, or how easily you gain weight. But to me, every single one of those tiny details is breathtakingly attractive. I wouldn't change a single thing about you."
+                title: "4'11 & Little Details",
+                text: "At 4'11 with no freckles, every little detail about you—your smile, your warmth, the way you look at me—is deeply endearing to me."
             },
             {
                 icon: '<i class="fa-solid fa-bolt"></i>',
@@ -429,12 +477,11 @@
             {
                 icon: '<i class="fa-solid fa-heart-pulse"></i>',
                 title: "Soft Heart & Deep Acceptance",
-                text: "Even when you get fierce, annoyed, or mad, you have the softest heart underneath. Despite my insecurities regarding my cleft and not feeling handsome, and despite our 8-year age gap, you accepted and loved all of me completely."
+                text: "Even when you get fierce, annoyed, or mad, you have the softest heart underneath. Despite our 8-year age gap and my own insecurities, you accepted and loved all of me completely."
             }
         ];
 
         function openReasonModal(index) {
-            startMusicOnFirstInteraction();
             const modal = document.getElementById('reason-modal');
             document.getElementById('modal-icon').innerHTML = reasonData[index].icon;
             document.getElementById('modal-title').innerText = reasonData[index].title;
@@ -449,19 +496,17 @@
         // Love Meter / Heart Explosion
         const loveQuotes = [
             "❤️ 'My eyes were fixated on you at the gym before you even knew it, Aly!'",
-            "🌹 'Despite the 8-year gap and my insecurities about my cleft, you chose to love me completely.'",
+            "🌹 'Despite the 8-year gap and my insecurities, you chose to love me completely.'",
             "✨ 'From your fierce moments to your soft heart, you are my absolute favorite person.'",
             "🎶 'Even when things didn't go as planned, my feelings deepened until you became my whole world.'"
         ];
 
         function triggerLoveExplosion() {
-            startMusicOnFirstInteraction();
             const msgBox = document.getElementById('love-message-box');
             const randomQuote = loveQuotes[Math.floor(Math.random() * loveQuotes.length)];
             msgBox.innerHTML = randomQuote;
             msgBox.classList.remove('hidden');
 
-            // Create a burst of hearts
             for (let i = 0; i < 20; i++) {
                 setTimeout(() => {
                     const burstHeart = document.createElement('div');
@@ -495,3 +540,5 @@
     </script>
 </body>
 </html>
+
+```
