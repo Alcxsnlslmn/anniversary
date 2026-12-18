@@ -1,20 +1,3 @@
-Your latest GitHub screenshot shows the exact reason no song is heard even when unmuted: the audio file in your repo is still named **`Four_Foot_Eleven.mp3`**, while the HTML looks for **`song.mp3`** (so the browser gets a 404 on the audio track). Your `video_1.mp4` photobooth clip (the black-and-white heart-pose loop) is already in the repo.
-
-Below is the **complete updated HTML** with:
-
-* **Audio fallback support:** Tries `song.mp3` first and automatically falls back to `Four_Foot_Eleven.mp3` (so it works immediately without forcing a rename, though renaming to `song.mp3` is still cleanest).
-* **Full-page looping background video:** `video_1.mp4` runs fixed behind the page (`autoplay loop muted playsinline`), softly tinted with a rose-blush overlay so the glass cards and text stay easy to read.
-
-
-
-### Quick Repo Check Before Scanning
-
-* Because your file is still `anniversary_index.html`, the GitHub Pages URL is `[https://alcxsnlslmn.github.io/anniversary/anniversary_index.html](https://alcxsnlslmn.github.io/anniversary/anniversary_index.html)` (unless you rename it to `index.html` for `/anniversary/`).
-
-
-* Confirm **Settings → Pages** is enabled on `main` `/ (root)` and wait for **Actions** to finish after pasting.
-
-```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -119,7 +102,6 @@ Below is the **complete updated HTML** with:
 
     <!-- Background Music Audio Element (song.mp3 with Four_Foot_Eleven.mp3 fallback) -->
     <audio id="bg-music" loop preload="metadata">
-        <source src="song.mp3" type="audio/mpeg">
         <source src="Four_Foot_Eleven.mp3" type="audio/mpeg">
     </audio>
 
@@ -207,7 +189,7 @@ Below is the **complete updated HTML** with:
             </div>
 
             <article class="bg-white/85 p-6 md:p-10 rounded-2xl border border-rose-100 shadow-inner space-y-5 text-sm md:text-base text-rose-950/90 leading-relaxed">
-                <p class="font-serif italic text-deepBerry text-lg">Happy 1st Anniversary.</p>
+                <p class="font-serif italic text-deepBerry text-lg">Happy 1st Anniversary, My Aly.</p>
                 <p>
                     Looking back at December 19 last year, it still amazes me how something that started so quietly at the gym turned into the best year of my life. We’ve had our share of differences, busy schedules, sacrifices, and misunderstandings to work through—but if the past 365 days proved anything, it’s that no matter what comes our way, I will always choose you.
                 </p>
