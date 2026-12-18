@@ -1,868 +1,580 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>One Year With You — 1st Anniversary Invitation</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-deep: #240912;
-      --bg-wine: #4b1224;
-      --ink: #3a0d1b;
-      --berry: #6e1530;
-      --rose: #b83254;
-      --gold: #c79a5b;
-      --line: rgba(184, 50, 84, 0.22);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      min-height: 100dvh;
-      overflow-x: clip;
-    }
-    body {
-      padding: 36px 16px 68px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(199, 154, 91, 0.16), transparent 46%),
-        radial-gradient(circle at 18% 22%, rgba(184, 50, 84, 0.26), transparent 42%),
-        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-wine) 52%, #2c0b16 100%);
-      font-family: "Cormorant Garamond", Georgia, serif;
-      color: var(--ink);
-    }
-
-    /* Floating romantic hearts layer */
-    .hearts-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .heart {
-      position: absolute;
-      bottom: -48px;
-      left: var(--x, 50%);
-      font-size: var(--size, 18px);
-      color: var(--color, rgba(248, 223, 229, 0.28));
-      filter: drop-shadow(0 0 8px rgba(199, 154, 91, 0.22));
-      animation: floatHeart var(--dur, 14s) linear var(--delay, 0s) infinite;
-      will-change: transform, opacity;
-    }
-    @keyframes floatHeart {
-      0% {
-        transform: translate3d(0, 0, 0) rotate(var(--rot, -8deg)) scale(0.85);
-        opacity: 0;
-      }
-      12% { opacity: var(--alpha, 0.42); }
-      50% {
-        transform: translate3d(var(--drift, 26px), -52dvh, 0) rotate(calc(var(--rot, -8deg) * -1)) scale(1.05);
-        opacity: var(--alpha, 0.42);
-      }
-      88% { opacity: calc(var(--alpha, 0.42) * 0.65); }
-      100% {
-        transform: translate3d(calc(var(--drift, 26px) * -0.5), -112dvh, 0) rotate(var(--rot, 10deg)) scale(0.95);
-        opacity: 0;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .heart { animation: none; display: none; }
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 710px;
-      margin: 0 auto;
-      display: grid;
-      gap: 20px;
-    }
-    .card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(255, 250, 248, 0.98), rgba(253, 242, 244, 0.96));
-      border: 1px solid rgba(199, 154, 91, 0.45);
-      border-radius: 28px;
-      padding: 38px 28px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
-    }
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border-radius: 20px;
-      border: 1px solid var(--line);
-      pointer-events: none;
-    }
-    .center { text-align: center; }
-    .ui { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
-    .seal {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(199, 154, 91, 0.55);
-      background: rgba(255, 255, 255, 0.75);
-      color: var(--rose);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(38px, 7.5vw, 56px);
-      font-weight: 600;
-      line-height: 1.02;
-      color: var(--berry);
-    }
-    h2 {
-      margin: 0 0 10px;
-      font-size: clamp(26px, 4.5vw, 34px);
-      font-weight: 600;
-      color: var(--berry);
-    }
-    .subtitle {
-      margin: 10px 0 0;
-      font-style: italic;
-      font-size: 18px;
-      color: var(--rose);
-    }
-    .flourish {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 20px 0;
-      color: var(--gold);
-      font-size: 14px;
-      letter-spacing: 0.25em;
-    }
-    .flourish::before, .flourish::after {
-      content: "";
-      height: 1px;
-      width: 68px;
-      background: linear-gradient(90deg, transparent, rgba(199, 154, 91, 0.75));
-    }
-    .flourish::after {
-      background: linear-gradient(270deg, transparent, rgba(199, 154, 91, 0.75));
-    }
-    .letter-copy {
-      max-width: 540px;
-      margin: 0 auto;
-      font-size: 19px;
-      line-height: 1.65;
-      color: var(--ink);
-    }
-    .audio-note {
-      margin: 18px auto 0;
-      max-width: 520px;
-      padding: 12px 16px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--berry);
-    }
-    .audio-note__text { line-height: 1.4; }
-    .rsvp-prompt {
-      margin-top: 24px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--berry);
-    }
-    .rsvp-box {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-    button {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      min-height: 44px;
-      padding: 12px 22px;
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-    }
-    button:active { transform: scale(0.97); }
-    .btn-yes {
-      background: linear-gradient(135deg, #9d2444, #5c1026);
-      color: #fff8f6;
-      border-color: rgba(199, 154, 91, 0.55);
-      box-shadow: 0 12px 26px rgba(92, 16, 38, 0.28);
-    }
-    .btn-no {
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--berry);
-    }
-    .btn-yes.active { outline: 3px solid rgba(199, 154, 91, 0.65); }
-    .btn-no.active { background: #f8dfe5; outline: 3px solid rgba(184, 50, 84, 0.35); }
-    .status-banner {
-      margin-top: 16px;
-      padding: 13px 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid var(--line);
-      font-size: 13.5px;
-      color: var(--berry);
-      display: none;
-    }
-    .meta-note {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--line);
-      font-size: 12.5px;
-      line-height: 1.6;
-      color: var(--berry);
-      text-align: left;
-    }
-    .timeline {
-      list-style: none;
-      margin: 14px 0 0;
-      padding: 0;
-      display: grid;
-      gap: 12px;
-    }
-    .slot {
-      display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 14px;
-      align-items: start;
-      background: rgba(255, 255, 255, 0.76);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px 16px;
-    }
-    .time {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--rose);
-      padding-top: 2px;
-    }
-    .slot strong {
-      display: block;
-      color: var(--berry);
-      font-size: 14px;
-      margin-bottom: 2px;
-    }
-    .slot span {
-      font-size: 13px;
-      color: var(--ink);
-      opacity: 0.9;
-      line-height: 1.45;
-    }
-    .menu-group { margin-top: 18px; }
-    .menu-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--rose);
-      margin-bottom: 8px;
-    }
-    .chips {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 10px;
-    }
-    .chip {
-      position: relative;
-      z-index: 2;
-      text-align: left;
-      border-radius: 16px;
-      padding: 12px 14px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      font-size: 12.5px;
-      line-height: 1.35;
-      user-select: none;
-    }
-    .chip small {
-      display: block;
-      font-weight: 400;
-      color: var(--berry);
-      opacity: 0.78;
-      margin-top: 3px;
-    }
-    .chip.selected {
-      background: #fff0f4;
-      border-color: var(--rose);
-      box-shadow: 0 0 0 2px rgba(184, 50, 84, 0.28);
-      color: var(--berry);
-    }
-    details.menu-drawer {
-      margin-top: 18px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.68);
-      padding: 14px 16px;
-    }
-    details.menu-drawer summary {
-      cursor: pointer;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--berry);
-    }
-    .field-label {
-      display: block;
-      margin-top: 14px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--berry);
-    }
-    .note-input {
-      width: 100%;
-      margin-top: 6px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      font-size: 13px;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.92);
-    }
-    .summary-box {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px dashed rgba(184, 50, 84, 0.55);
-      font-size: 13px;
-      line-height: 1.6;
-      white-space: pre-line;
-      color: var(--berry);
-      -webkit-user-select: all;
-      user-select: all;
-    }
-    .actions {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--berry);
-    }
-    .signoff {
-      text-align: center;
-      font-style: italic;
-      font-size: 24px;
-      color: #f8dfe5;
-      margin-top: 6px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 1st Anniversary, Aly! ❤️</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        roseBlush: '#fff1f2',
+                        romanticPink: '#f43f5e',
+                        deepBerry: '#881337',
+                        softGold: '#fbbf24',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #2a0a14;
+            color: #4c0519;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Fixed looping background video */
+        .bg-video-wrap {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bg-video-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(35%) contrast(1.05) brightness(0.72);
+        }
+        .bg-video-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(255, 241, 242, 0.72) 0%, rgba(255, 228, 230, 0.65) 55%, rgba(254, 205, 211, 0.72) 100%);
+            backdrop-filter: blur(2px);
+        }
+        /* Floating hearts animation */
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+        .floating-heart {
+            position: fixed;
+            color: rgba(244, 63, 94, 0.45);
+            animation: floatUp 6s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* Custom card glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+        }
+        /* Pulse glow */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(244, 63, 94, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(244, 63, 94, 0.6); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 3s infinite;
+        }
+    </style>
 </head>
-<body>
-  <div class="hearts-bg" id="hearts-bg" aria-hidden="true"></div>
-  <audio id="bg-music" src="./Four_Foot_Eleven.mp3" preload="metadata" loop playsinline></audio>
+<body class="relative selection:bg-rose-200 selection:text-deepBerry">
 
-  <main class="wrap">
-    <!-- Hero & RSVP -->
-    <section class="card center">
-      <div class="seal">✦ Our First Anniversary ✦</div>
-      <h1>For My Aly</h1>
-      <div class="subtitle">December 19, 2025 &mdash; December 19, 2026</div>
-      <div class="flourish">♥</div>
-      <p class="letter-copy">
-        From the quiet glances I used to steal at the gym to every Saturday I get to show up for you—thank you for letting me love you for a whole year. I’ve reserved our table at 22 Prime for tomorrow evening, followed by a slow stroll at Megamall and our movie night.
-      </p>
+    <!-- Looping Background Photobooth Clip -->
+    <div class="bg-video-wrap" aria-hidden="true">
+        <video id="bg-video" autoplay loop muted playsinline preload="auto">
+            <source src="video_1.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="bg-video-overlay" aria-hidden="true"></div>
 
-      <div class="ui audio-note" role="note">
-        <span class="audio-note__text">♪ Tap to play <em>Four Foot Eleven</em> while you read.</span>
-        <button type="button" id="btn-music" class="btn-secondary">Play Song ♥</button>
-      </div>
+    <!-- Background Music Audio Element -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="Four_Foot_Eleven.mp3" type="audio/mpeg">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
 
-      <div class="ui rsvp-prompt">Will you be my date tomorrow?</div>
-      <div class="rsvp-box">
-        <button id="btn-yes" class="btn-yes" type="button" data-rsvp="YES">Yes, I’ll be there ♥</button>
-        <button id="btn-no" class="btn-no" type="button" data-rsvp="NO">Raincheck / Adjust</button>
-      </div>
-      <div id="rsvp-banner" class="ui status-banner"></div>
+    <!-- Background Floating Hearts Container -->
+    <div id="hearts-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
 
-      <div class="ui meta-note">
-        <strong>Confirmed Table:</strong> 22 Prime, 22nd Floor, Discovery Suites Ortigas &bull; 6:00 PM (2 guests)<br />
-        <strong>Dress Code:</strong> Smart casual (no slippers or tank tops) <br /> <strong>Parking:</strong> Basements 4 &amp; 5 (Topaz St. entrance)
-      </div>
-    </section>
-
-    <!-- Itinerary -->
-    <section class="card">
-      <div class="ui seal">Evening Itinerary</div>
-      <h2>An Unhurried Night Together</h2>
-      <ul class="ui timeline">
-        <li class="slot">
-          <div class="time">3:00–4:30 PM</div>
-          <div>
-            <strong>Prep Time</strong>
-            <span>Smart-casual looks, music on, and taking our time getting ready.</span>
-          </div>
-        </li>
-        <li class="slot">
-          <div class="time">4:30 PM</div>
-          <div>
-            <strong>On Our Way</strong>
-            <span>Booked ride leaving right on time toward Discovery Suites Ortigas—giving extra buffer for weekend holiday traffic and Doomsday crowds.</span>
-          </div>
-        </li>
-        <li class="slot">
-          <div class="time">6:00 PM</div>
-          <div>
-            <strong>Candlelit Dinner — 22 Prime</strong>
-            <span>Confirmed 22nd-floor table for two &bull; Unlisteak, Wagyu Affair &amp; menu picks.</span>
-          </div>
-        </li>
-        <li class="slot">
-          <div class="time">8:00–8:30 PM</div>
-          <div>
-            <strong>SM Megamall Stroll &amp; Bites</strong>
-            <span>Walking hand-in-hand and grabbing snacks or anything we crave.</span>
-          </div>
-        </li>
-        <li class="slot">
-          <div class="time">9:30 PM</div>
-          <div>
-            <strong>Avengers: Doomsday</strong>
-            <span>SM Megamall cinema to close out our first year together.</span>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- Interactive Menu Picker -->
-    <section class="card" id="menu-section">
-      <div class="ui seal">22 Prime Table Notes</div>
-      <h2>Pick Your Favorites</h2>
-      <p class="letter-copy" style="margin:0 0 10px; font-size:18px;">
-        Tap any option below to switch or add/remove your picks—your RSVP summary updates right away.
-      </p>
-
-      <div class="ui menu-group">
-        <div class="menu-label">Main Dining Choice (Unlisteak or Wagyu Affair)</div>
-        <div class="chips" data-mode="single" data-field="mainChoice">
-          <button type="button" class="chip selected" data-name="Unlimited Steak Flight">
-            Unlimited Steak Flight
-            <small>PHP 3,850+ / pax &bull; USDA Rib Eye, Wagyu Hanger &amp; Striploin</small>
-          </button>
-          <button type="button" class="chip" data-name="Unlimited USDA Rib Eye Steak">
-            Unlimited USDA Rib Eye Steak
-            <small>PHP 3,250+ / pax &bull; Soup, side &amp; dessert of the day</small>
-          </button>
-          <button type="button" class="chip" data-name="Wagyu Deluxe Set">
-            Wagyu Deluxe Set
-            <small>PHP 3,850+ / pax &bull; Japanese A5 Wagyu + soup, salad &amp; fruits</small>
-          </button>
-          <button type="button" class="chip" data-name="Wagyu Premium Set">
-            Wagyu Premium Set
-            <small>PHP 4,950+ / pax &bull; Japanese A5 Wagyu + soup, salad &amp; fruits</small>
-          </button>
+    <!-- Navigation / Header -->
+    <header class="sticky top-0 z-50 glass-card border-b border-rose-100 px-4 md:px-6 py-4 flex justify-between items-center shadow-sm">
+        <div class="flex items-center space-x-2">
+            <span class="text-romanticPink text-xl animate-pulse"><i class="fa-solid fa-heart"></i></span>
+            <span class="serif-font font-bold text-lg md:text-xl tracking-wide text-deepBerry">Aly & Me</span>
         </div>
-      </div>
-
-      <div class="ui menu-group">
-        <div class="menu-label">Preferred Doneness</div>
-        <div class="chips" data-mode="single" data-field="doneness">
-          <button type="button" class="chip" data-name="Medium Rare">Medium Rare</button>
-          <button type="button" class="chip selected" data-name="Medium">Medium</button>
-          <button type="button" class="chip" data-name="Medium Well">Medium Well</button>
+        <div class="flex flex-col items-end">
+            <div class="flex items-center space-x-2 md:space-x-3">
+                <button id="music-toggle-btn" onclick="toggleMusic()" type="button" class="text-xs md:text-sm font-medium text-deepBerry bg-white/90 hover:bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-full shadow-sm transition flex items-center space-x-1.5 cursor-pointer">
+                    <i id="music-icon" class="fa-solid fa-volume-xmark text-romanticPink"></i>
+                    <span id="music-label">Play Music</span>
+                </button>
+                <div class="text-xs md:text-sm font-medium text-rose-700 bg-rose-100 px-3 py-1.5 rounded-full">
+                    <i class="fa-solid fa-calendar-days mr-1.5"></i> Our 1st Anniversary
+                </div>
+            </div>
+            <span id="music-status" class="hidden text-[11px] text-rose-700 mt-1"></span>
         </div>
-      </div>
+    </header>
 
-      <div class="ui menu-group">
-        <div class="menu-label">Unlisteak Sides (Pick up to 2, if Unlisteak)</div>
-        <div class="chips" data-mode="max2" data-field="sides">
-          <button type="button" class="chip selected" data-name="Truffle Mac">Truffle Mac</button>
-          <button type="button" class="chip selected" data-name="Short Ribs Fried Rice">Short Ribs Fried Rice</button>
-          <button type="button" class="chip" data-name="Garlic Buttered Broccoli">Garlic Buttered Broccoli</button>
-          <button type="button" class="chip" data-name="Sautéed Mushroom & Cherry Tomato">Sautéed Mushroom &amp; Cherry Tomato</button>
-          <button type="button" class="chip" data-name="Potato Purée">Potato Purée</button>
-          <button type="button" class="chip" data-name="Grilled Corn">Grilled Corn</button>
-          <button type="button" class="chip" data-name="Spanish Rice">Spanish Rice</button>
-          <button type="button" class="chip" data-name="Roasted Potato">Roasted Potato</button>
+    <!-- Main Content Container -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 py-8 md:py-16 space-y-16">
+
+        <!-- 1. Welcome Screen / Hero Section -->
+        <section class="text-center space-y-6 pt-6">
+            <div class="inline-block bg-white/85 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider text-romanticPink uppercase shadow-sm border border-rose-200">
+                Happy 1st Anniversary, Alyangka! ❤️
+            </div>
+            <h1 class="serif-font text-4xl sm:text-6xl md:text-7xl font-bold text-deepBerry leading-tight">
+                One Year of You & Me
+            </h1>
+            <p class="max-w-xl mx-auto text-base md:text-lg text-rose-950/85 leading-relaxed font-normal bg-white/65 backdrop-blur-sm px-5 py-3 rounded-2xl">
+                From locking eyes quietly at the gym to the 8-year gap fading away... This little digital corner is dedicated entirely to you, your beautiful vibe, and every little detail I adore.
+            </p>
+            <div class="pt-4 flex flex-wrap justify-center gap-4">
+                <a href="#letter" class="bg-romanticPink hover:bg-rose-600 text-white font-medium px-6 py-3 rounded-full shadow-lg shadow-romanticPink/30 transition transform hover:-translate-y-0.5">
+                    Read My Anniversary Letter <i class="fa-solid fa-envelope-open-heart ml-2"></i>
+                </a>
+                <a href="#reasons" class="bg-white hover:bg-rose-50 text-deepBerry border border-rose-200 font-medium px-6 py-3 rounded-full shadow-sm transition">
+                    Reasons I Love You <i class="fa-solid fa-arrow-down ml-2"></i>
+                </a>
+                <a href="#lyrics" class="bg-white hover:bg-rose-50 text-deepBerry border border-rose-200 font-medium px-6 py-3 rounded-full shadow-sm transition">
+                    Read Our Song Lyrics <i class="fa-solid fa-music ml-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Memory Lane / Our Story Section -->
+        <section class="glass-card rounded-3xl p-6 md:p-10 shadow-xl border border-white/80 space-y-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-romanticPink/10 flex items-center justify-center text-romanticPink">
+                    <i class="fa-solid fa-dumbbell text-lg"></i>
+                </div>
+                <h2 class="serif-font text-2xl md:text-3xl font-bold text-deepBerry">Where It All Began</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-rose-950/90 leading-relaxed text-sm md:text-base">
+                <div class="space-y-4 bg-white/60 p-6 rounded-2xl border border-rose-100">
+                    <h3 class="font-semibold text-deepBerry flex items-center"><i class="fa-solid fa-eye text-romanticPink mr-2"></i> The Gym & The Shy Glance</h3>
+                    <p>
+                        We got to know each other at the gym. Back then, you had no idea my eyes were already fixated on you from afar. I was so shy and hesitant, so I finally gathered the courage to text you and get to know you.
+                    </p>
+                </div>
+                <div class="space-y-4 bg-white/60 p-6 rounded-2xl border border-rose-100">
+                    <h3 class="font-semibold text-deepBerry flex items-center"><i class="fa-solid fa-shield-heart text-romanticPink mr-2"></i> Overcoming Insecurities</h3>
+                    <p>
+                        Things didn't go quite as planned at first—I wasn't ready to fall in love again right away. Yet as my feelings deepened, despite our 8-year age gap and my own doubts, you accepted and loved all of me unconditionally.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Dedicated Anniversary Letter Section -->
+        <section id="letter" class="glass-card rounded-3xl p-6 md:p-10 shadow-xl border border-rose-200 space-y-6">
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center space-x-2 text-romanticPink text-sm font-semibold bg-rose-100 px-4 py-1 rounded-full">
+                    <i class="fa-solid fa-envelope-open-heart"></i> <span>A Letter For You</span>
+                </div>
+                <h2 class="serif-font text-3xl font-bold text-deepBerry">My Aly,</h2>
+            </div>
+
+            <article class="bg-white/85 p-6 md:p-10 rounded-2xl border border-rose-100 shadow-inner space-y-5 text-sm md:text-base text-rose-950/90 leading-relaxed">
+                <p class="font-serif italic text-deepBerry text-lg">Happy 1st Anniversary, My Aly.</p>
+                <p>
+                    Looking back at December 19 last year, it still amazes me how something that started so quietly at the gym turned into the best year of my life. We’ve had our share of differences, busy schedules, sacrifices, and misunderstandings to work through—but if the past 365 days proved anything, it’s that no matter what comes our way, I will always choose you.
+                </p>
+                <p>
+                    I fell for you because of who you are beneath the noise. I love your warmth, your honesty, and the way your mind works—sharp, driven, and full of life, even when you’re racing ahead of yourself. You carry a rare kind of heart: fierce when you’re protecting what matters, yet soft and deeply loyal underneath. And when I had my own doubts and wasn’t sure I was ready to love again, your patience and unconditional acceptance gave me a home I didn’t know I still needed.
+                </p>
+                <p>
+                    I know I’m not always the most poetic guy, so for me, loving you has always been about showing up: picking you up on Saturdays, cooking for you, helping tidy up, making sure you’re cared for through nursing school, and building a future where you never have to worry. Even on the days you feel stretched thin, I see how much heart you carry, and being in your corner is the easiest decision I’ve ever made.
+                </p>
+                <p>
+                    Thank you for your patience, your trust, and for loving me through every season of this past year. I still feel a quiet awe getting to stand beside you—you’ve become my peace, my favorite part of every week, and the person I want next to me for whatever’s ahead.
+                </p>
+                <p>
+                    Red roses stand for deep love, respect, admiration, commitment, and the courage to stay through every sacrifice. Every stem I’m giving you today is my promise that I’m here, I’m committed, and I’ll keep choosing us.
+                </p>
+                <p class="font-serif italic text-deepBerry font-semibold pt-2">
+                    One year down, and I’m grateful for every day we get to build together. Happy 1st Anniversary, Aly. I love you, always.
+                </p>
+                <p class="font-serif text-right text-deepBerry pt-2">— Alecxis</p>
+            </article>
+        </section>
+
+        <!-- 4. Interactive 'Reasons Why I Love You' Cards -->
+        <section id="reasons" class="space-y-6">
+            <div class="text-center space-y-2">
+                <h2 class="serif-font text-3xl font-bold text-deepBerry">Why I Fall For You Every Day</h2>
+                <p class="text-sm md:text-base text-rose-950/85">Click through the cards to see the little details that make you completely irreplaceable.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="cards-grid">
+                <div onclick="openReasonModal(0)" class="glass-card cursor-pointer rounded-2xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 border border-rose-200/60 group">
+                    <div class="text-romanticPink text-2xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-ruler-vertical"></i></div>
+                    <h3 class="font-bold text-lg text-deepBerry mb-1">4'11 & Little Details</h3>
+                    <p class="text-xs text-rose-800/80 line-clamp-2">Every quiet glance, smile, and little detail that makes you unmistakably you.</p>
+                    <span class="text-xs text-romanticPink font-semibold mt-3 inline-block">Read More →</span>
+                </div>
+                <div onclick="openReasonModal(1)" class="glass-card cursor-pointer rounded-2xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 border border-rose-200/60 group">
+                    <div class="text-romanticPink text-2xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-bolt"></i></div>
+                    <h3 class="font-bold text-lg text-deepBerry mb-1">Brilliant Mind & Focus</h3>
+                    <p class="text-xs text-rose-800/80 line-clamp-2">Impatient, studies so hard, goal-oriented, with a fast-moving, vibrant ADHD spark that lights up your world.</p>
+                    <span class="text-xs text-romanticPink font-semibold mt-3 inline-block">Read More →</span>
+                </div>
+                <div onclick="openReasonModal(2)" class="glass-card cursor-pointer rounded-2xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 border border-rose-200/60 group">
+                    <div class="text-romanticPink text-2xl mb-3 group-hover:scale-110 transition"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h3 class="font-bold text-lg text-deepBerry mb-1">Fierce Yet Soft-Hearted</h3>
+                    <p class="text-xs text-rose-800/80 line-clamp-2">Fierce when annoyed or angry, but carrying the softest, most genuine heart beneath it all.</p>
+                    <span class="text-xs text-romanticPink font-semibold mt-3 inline-block">Read More →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Interactive Love Meter / Heart Explosion Game -->
+        <section class="glass-card rounded-3xl p-8 shadow-xl text-center space-y-6 border border-rose-200 relative overflow-hidden pulse-glow">
+            <div class="max-w-lg mx-auto space-y-4">
+                <span class="text-3xl text-romanticPink animate-bounce inline-block"><i class="fa-solid fa-face-smiles-hearts"></i></span>
+                <h2 class="serif-font text-2xl md:text-3xl font-bold text-deepBerry">Do You Know How Much I Love You?</h2>
+                <p class="text-sm md:text-base text-rose-900/80">
+                    Tap the button below to measure our love and trigger a celebration of hearts and special messages just for Aly!
+                </p>
+                <button onclick="triggerLoveExplosion()" class="bg-gradient-to-r from-rose-500 to-romanticPink hover:from-rose-600 hover:to-rose-700 text-white font-bold px-8 py-4 rounded-full shadow-lg shadow-romanticPink/40 transition transform active:scale-95 text-base md:text-lg">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Measure My Love For Aly
+                </button>
+                <div id="love-message-box" class="hidden mt-6 p-4 bg-white/80 rounded-2xl border border-rose-200 text-deepBerry font-medium text-sm md:text-base animate-fade-in"></div>
+            </div>
+        </section>
+
+        <!-- 6. Dedicated Vows Section (Trimmed & Non-Repetitive) -->
+        <section class="glass-card rounded-3xl p-6 md:p-10 shadow-xl border border-rose-200 space-y-8">
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center space-x-2 text-romanticPink text-sm font-semibold bg-rose-100 px-4 py-1 rounded-full">
+                    <i class="fa-solid fa-file-signature"></i> <span>Our 1st Anniversary Vows</span>
+                </div>
+                <h2 class="serif-font text-3xl font-bold text-deepBerry">My Promise to You</h2>
+                <p class="text-xs md:text-sm text-rose-800/70">From our gym beginnings to holding your hand through every storm.</p>
+            </div>
+
+            <div class="bg-white/75 p-6 md:p-8 rounded-2xl border border-rose-100 space-y-6 text-sm md:text-base text-rose-950/90 leading-relaxed font-light">
+                <p class="italic font-serif text-deepBerry">
+                    "A year ago, I used to just watch you from afar at the gym—too shy to say anything, wondering if someone like you would ever look twice at a guy like me while carrying my own doubts and insecurities about my cleft. When I finally mustered the courage to text you, things didn't go the way I originally planned, and I wasn't ready to fall in love again just yet. But as the days passed and my feelings deepened, you showed me what real acceptance looks like. Despite our 8-year age gap, your doubts about your height, teeth, or weight, and all of my flaws, you stayed—and you loved all of me."
+                </p>
+                <div class="border-t border-rose-200 pt-6 space-y-4">
+                    <h3 class="font-bold text-deepBerry text-lg serif-font">Today, on our first anniversary, this is my promise to you:</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start bg-rose-50/70 p-4 rounded-xl border border-rose-100">
+                            <span class="text-romanticPink mr-3 text-lg"><i class="fa-solid fa-shield-heart"></i></span>
+                            <div>
+                                <strong class="text-deepBerry">I promise to be your brake</strong> when things go too fast and you are overstimulated or overwhelmed, serving as your calm anchor when the world feels like too much.
+                            </div>
+                        </li>
+                        <li class="flex items-start bg-rose-50/70 p-4 rounded-xl border border-rose-100">
+                            <span class="text-romanticPink mr-3 text-lg"><i class="fa-solid fa-bolt"></i></span>
+                            <div>
+                                <strong class="text-deepBerry">I promise to match your dedication</strong>—supporting you as you study hard and chase every single one of your goals.
+                            </div>
+                        </li>
+                        <li class="flex items-start bg-rose-50/70 p-4 rounded-xl border border-rose-100">
+                            <span class="text-romanticPink mr-3 text-lg"><i class="fa-solid fa-heart"></i></span>
+                            <div>
+                                <strong class="text-deepBerry">I promise to love your fire and soothe your storms</strong>—holding you close when you're fierce and mad, and always remembering how soft and golden your heart is underneath.
+                            </div>
+                        </li>
+                        <li class="flex items-start bg-rose-50/70 p-4 rounded-xl border border-rose-100">
+                            <span class="text-romanticPink mr-3 text-lg"><i class="fa-solid fa-eye"></i></span>
+                            <div>
+                                <strong class="text-deepBerry">I promise to look past every mirror doubt</strong> and remind you every day why you are completely beautiful to me.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <p class="italic font-serif text-deepBerry text-center pt-2">
+                    "Thank you for accepting me completely. I choose you, today, tomorrow, and every year after."
+                </p>
+            </div>
+        </section>
+
+        <!-- 7. Dedicated Lyrics Section -->
+        <section id="lyrics" class="glass-card rounded-3xl p-6 md:p-10 shadow-xl border border-rose-200 space-y-8">
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center space-x-2 text-romanticPink text-sm font-semibold bg-rose-100 px-4 py-1 rounded-full">
+                    <i class="fa-solid fa-music"></i> <span>Acoustic-Pop Ballad Written For You</span>
+                </div>
+                <h2 class="serif-font text-3xl font-bold text-deepBerry">"Little Details"</h2>
+                <p class="text-xs md:text-sm text-rose-800/70">Inspired by your story, our gym moments, and the way you accepted every part of me.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm md:text-base text-rose-950/90 bg-white/70 p-6 md:p-8 rounded-2xl border border-rose-100 leading-relaxed font-light">
+                <div class="space-y-4">
+                    <p class="font-serif italic text-deepBerry font-semibold text-lg">Verse 1</p>
+                    <p>
+                        Four foot eleven with no freckles at all<br>
+                        You check the mirror feeling far from tall<br>
+                        Worrying about teeth and how weight will gain<br>
+                        But I see beauty in your hidden pain<br>
+                        Impatient spirit but you study so hard<br>
+                        Chasing your goals with an open heart<br>
+                        Your mind moves fast with that ADHD spark<br>
+                        Soft centered even when you are dark
+                    </p>
+
+                    <p class="font-serif italic text-deepBerry font-semibold text-lg pt-4">Chorus</p>
+                    <p class="font-medium text-romanticPink">
+                        I love the way you look at me<br>
+                        Despite the flaws that you might see<br>
+                        I find the smallest details so sweet<br>
+                        You are the one who makes me complete
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="font-serif italic text-deepBerry font-semibold text-lg">Verse 2</p>
+                    <p>
+                        I look at you but hide my own face<br>
+                        Afraid this cleft leaves a shameful trace<br>
+                        I do not feel handsome or worthy inside<br>
+                        Behind my own walls I continue to hide<br>
+                        But in the gym when our worlds did collide<br>
+                        My eyes were locked without somewhere to hide<br>
+                        You did not know I was fixated there<br>
+                        Lost in your vibe and your beautiful stare
+                    </p>
+
+                    <p class="font-serif italic text-deepBerry font-semibold text-lg pt-4">Outro</p>
+                    <p>
+                        My feelings deepen with every passing day<br>
+                        You took all my heavy burdens away<br>
+                        Even with eight years standing between<br>
+                        You are the best that I have ever seen<br>
+                        You still accepted and loved all of me.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-8 text-xs md:text-sm text-rose-950/75 bg-white/60 backdrop-blur-sm rounded-2xl space-y-2">
+            <p>Made with endless love for Alyangka on our 1st Anniversary ❤️</p>
+            <p>© 2026 • Forever & Always</p>
+        </footer>
+
+    </main>
+
+    <!-- Modal for Reasons -->
+    <div id="reason-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 md:p-8 shadow-2xl border border-white space-y-4 relative animate-fade-in">
+            <button onclick="closeReasonModal()" class="absolute top-4 right-4 text-rose-700 hover:text-deepBerry text-lg"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modal-icon" class="text-3xl text-romanticPink mb-2"></div>
+            <h3 id="modal-title" class="serif-font text-2xl font-bold text-deepBerry"></h3>
+            <p id="modal-text" class="text-rose-950/90 text-sm md:text-base leading-relaxed"></p>
+            <div class="pt-2 text-right">
+                <button onclick="closeReasonModal()" class="bg-romanticPink text-white px-5 py-2 rounded-full text-sm font-medium shadow-md">Close</button>
+            </div>
         </div>
-      </div>
+    </div>
 
-      <div class="ui menu-group">
-        <div class="menu-label">Sauce Reference</div>
-        <div class="chips" data-mode="single" data-field="sauce">
-          <button type="button" class="chip selected" data-name="Truffle Cream">Truffle Cream</button>
-          <button type="button" class="chip" data-name="22 Prime Steak Sauce">22 Prime Steak Sauce</button>
-          <button type="button" class="chip" data-name="22 Prime Spicy Steak Sauce">22 Prime Spicy Steak Sauce</button>
-          <button type="button" class="chip" data-name="Three Peppercorn Sauce">Three Peppercorn Sauce</button>
-          <button type="button" class="chip" data-name="English Mustard Sauce">English Mustard Sauce</button>
-          <button type="button" class="chip" data-name="Mustard Horseradish Cream">Mustard Horseradish Cream</button>
-        </div>
-      </div>
+    <!-- JavaScript for Interactivity & Audio -->
+    <script>
+        const bgMusic = document.getElementById('bg-music');
+        const bgVideo = document.getElementById('bg-video');
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const musicIcon = document.getElementById('music-icon');
+        const musicLabel = document.getElementById('music-label');
+        const musicStatus = document.getElementById('music-status');
+        let userPaused = false;
 
-      <details class="ui menu-drawer" open>
-        <summary>Full 22 Prime Menu — Tap Any Item You’d Like Me to Know</summary>
+        bgMusic.volume = 0.65;
+        bgMusic.muted = false;
+        musicToggleBtn.disabled = false;
 
-        <div class="menu-group">
-          <div class="menu-label">Soups</div>
-          <div class="chips" data-mode="multi" data-field="menuPicks">
-            <button type="button" class="chip" data-name="Seafood Fennel (605)">Seafood Fennel<small>605</small></button>
-            <button type="button" class="chip" data-name="Prawn Bisque (465)">Prawn Bisque<small>465</small></button>
-            <button type="button" class="chip" data-name="Mushroom Cappuccino (425)">Mushroom Cappuccino<small>425</small></button>
-            <button type="button" class="chip" data-name="French Onion Soup (425)">French Onion Soup<small>425</small></button>
-            <button type="button" class="chip" data-name="Tomato Basil Soup (425)">Tomato Basil Soup<small>425</small></button>
-          </div>
-        </div>
+        function ensureBackgroundVideoPlaying() {
+            if (!bgVideo) return;
+            bgVideo.muted = true;
+            bgVideo.play().catch(() => {});
+        }
 
-        <div class="menu-group">
-          <div class="menu-label">Appetizers</div>
-          <div class="chips" data-mode="multi" data-field="menuPicks">
-            <button type="button" class="chip" data-name="Foie Gras Ferrero (1,100)">Foie Gras Ferrero<small>1,100</small></button>
-            <button type="button" class="chip" data-name="Grilled Octopus (770)">Grilled Octopus<small>770</small></button>
-            <button type="button" class="chip" data-name="Baked Oysters Spinach (660)">Baked Oysters (Spinach)<small>660</small></button>
-            <button type="button" class="chip" data-name="Baked Oysters Truffle (715)">Baked Oysters (Truffle)<small>715</small></button>
-            <button type="button" class="chip" data-name="Mussels (550)">Mussels<small>550</small></button>
-            <button type="button" class="chip" data-name="Cheese Spring Rolls (495)">Cheese Spring Rolls<small>495</small></button>
-            <button type="button" class="chip" data-name="Mushroom Truffle Croquettes (385)">Mushroom Truffle Croquettes<small>385</small></button>
-          </div>
-        </div>
+        function setMusicStatus(text) {
+            if (!musicStatus) return;
+            musicStatus.textContent = text || '';
+            musicStatus.classList.toggle('hidden', !text);
+        }
 
-        <div class="menu-group">
-          <div class="menu-label">Greens</div>
-          <div class="chips" data-mode="multi" data-field="menuPicks">
-            <button type="button" class="chip" data-name="Crispy Oyster (715)">Crispy Oyster<small>715</small></button>
-            <button type="button" class="chip" data-name="Caesar Salad Classic (420)">Caesar Salad (Classic)<small>420</small></button>
-            <button type="button" class="chip" data-name="Caesar Salad Grilled (465)">Caesar Salad (Grilled)<small>465</small></button>
-            <button type="button" class="chip" data-name="Fried Chicken (440)">Fried Chicken<small>440</small></button>
-            <button type="button" class="chip" data-name="Organic Greens (375)">Organic Greens<small>375</small></button>
-            <button type="button" class="chip" data-name="Aromatic Grilled Vegetable (355)">Aromatic Grilled Vegetable<small>355</small></button>
-          </div>
-        </div>
+        function updateMusicUI(isPlaying) {
+            musicToggleBtn.disabled = false;
+            musicToggleBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            if (isPlaying) {
+                musicIcon.className = 'fa-solid fa-volume-high text-romanticPink animate-pulse';
+                musicLabel.textContent = 'Pause Music';
+                setMusicStatus('');
+            } else {
+                musicIcon.className = 'fa-solid fa-volume-xmark text-romanticPink';
+                musicLabel.textContent = 'Play Music';
+            }
+        }
 
-        <div class="menu-group">
-          <div class="menu-label">Steak Frites</div>
-          <div class="chips" data-mode="multi" data-field="menuPicks">
-            <button type="button" class="chip" data-name="Rib Eye 200g (2,970)">Rib Eye (200g)<small>2,970</small></button>
-            <button type="button" class="chip" data-name="Wagyu Hanger 200g (2,145)">Wagyu Hanger Steak (200g)<small>2,145</small></button>
-            <button type="button" class="chip" data-name="USDA NY Striploin 200g (1,760)">USDA New York Striploin (200g)<small>1,760</small></button>
-          </div>
-        </div>
-
-        <div class="menu-group">
-          <div class="menu-label">Entrees</div>
-          <div class="chips" data-mode="multi" data-field="menuPicks">
-            <button type="button" class="chip" data-name="Surf and Turf (3,140)">Surf and Turf<small>3,140</small></button>
-            <button type="button" class="chip" data-name="Steak and Egg (1,870)">Steak and Egg<small>1,870</small></button>
-            <button type="button" class="chip" data-name="Fish and Scallops (1,600)">Fish and Scallops<small>1,600</small></button>
-            <button type="button" class="chip" data-name="Short Ribs Truffle Mac & Cheese (1,550)">Short Ribs Truffle Mac &amp; Cheese<small>1,550</small></button>
-            <button type="button" class="chip" data-name="Braised Lamb Shank (1,450)">Braised Lamb Shank<small>1,450</small></button>
-            <button type="button" class="chip" data-name="Spaghetti Prawns (1,380)">Spaghetti Prawns<small>1,380</small></button>
-            <button type="button" class="chip" data-name="Crispy Salmon Fillet (1,350)">Crispy Salmon Fillet<small>1,350</small></button>
-            <button type="button" class="chip" data-name="Seafood Risotto (1,250)">Seafood Risotto<small>1,250</small></button>
-            <button type="button" class="chip" data-name="Black Truffle Risotto (1,250)">Black Truffle Risotto<small>1,250</small></button>
-            <button type="button" class="chip" data-name="USDA Angus Beef Burger (990)">USDA Angus Beef Burger<small>990</small></button>
-            <button type="button" class="chip" data-name="Scallops & Clam Linguine (990)">Scallops &amp; Clam Linguine<small>990</small></button>
-            <button type="button" class="chip" data-name="Pan Roasted Barramundi (990)">Pan Roasted Barramundi<small>990</small></button>
-          </div>
-        </div>
-
-        <div class="menu-group">
-          <div class="menu-label">From the Grill — Surf &amp; Turf</div>
-          <div class="chips" data-mode="multi" data-field="menuPicks">
-            <button type="button" class="chip" data-name="King Prawns 5pcs (1,600)">King Prawns (5pcs)<small>1,600</small></button>
-            <button type="button" class="chip" data-name="Norwegian Salmon 180g (1,350)">Norwegian Salmon Fillet (180g)<small>1,350</small></button>
-            <button type="button" class="chip" data-name="Mixed Seafood (1,270)">Mixed Seafood<small>1,270</small></button>
-            <button type="button" class="chip" data-name="Barramundi Fillet 200g (990)">Barramundi Fillet (200g)<small>990</small></button>
-            <button type="button" class="chip" data-name="Prime Rib Eye 400g (4,750)">Prime Rib Eye (400g)<small>4,750</small></button>
-            <button type="button" class="chip" data-name="Australian Wagyu Hanger 350g (3,050)">Australian Wagyu Hanger (350g)<small>3,050</small></button>
-            <button type="button" class="chip" data-name="T-Bone Steak 350g (2,980)">T-Bone Steak (350g)<small>2,980</small></button>
-            <button type="button" class="chip" data-name="SRF Wagyu Center Cut Sirloin 250g (2,200)">SRF Wagyu Center Cut Sirloin (250g)<small>2,200</small></button>
-            <button type="button" class="chip" data-name="New York Striploin 250g (2,100)">New York Striploin (250g)<small>2,100</small></button>
-            <button type="button" class="chip" data-name="Kurobota Pork Chop (1,550)">Kurobota Pork Chop<small>1,550</small></button>
-            <button type="button" class="chip" data-name="Australian Lamb Chops (1,450)">Australian Lamb Chops<small>1,450</small></button>
-            <button type="button" class="chip" data-name="Boneless Chicken (990)">Boneless Chicken<small>990</small></button>
-          </div>
-        </div>
-
-        <div class="menu-group">
-          <div class="menu-label">Signature Sides &amp; For Sharing</div>
-          <div class="chips" data-mode="multi" data-field="menuPicks">
-            <button type="button" class="chip" data-name="Signature Truffle Mac & Cheese (495)">Signature Truffle Mac &amp; Cheese<small>495</small></button>
-            <button type="button" class="chip" data-name="Signature Short Ribs Fried Rice (385)">Signature Short Ribs Fried Rice<small>385</small></button>
-            <button type="button" class="chip" data-name="Signature Vegetables (280)">Signature Vegetables<small>280</small></button>
-            <button type="button" class="chip" data-name="Signature Potatoes (280)">Signature Potatoes<small>280</small></button>
-            <button type="button" class="chip" data-name="Prime’s Tomahawk Sharing (9,850)">Prime’s Tomahawk (Sharing)<small>9,850</small></button>
-            <button type="button" class="chip" data-name="Surf and Turf Platter Sharing (8,250)">Surf and Turf Platter (Sharing)<small>8,250</small></button>
-            <button type="button" class="chip" data-name="Signature USDA Steak Platter Sharing (6,380)">Signature USDA Steak Platter (Sharing)<small>6,380</small></button>
-            <button type="button" class="chip" data-name="Grilled Mixed Seafood Sharing (5,500)">Grilled Mixed Seafood (Sharing)<small>5,500</small></button>
-            <button type="button" class="chip" data-name="USDA Beef Kebab Sharing (3,850)">USDA Beef Kebab (Sharing)<small>3,850</small></button>
-          </div>
-        </div>
-
-        <div class="menu-group">
-          <div class="menu-label">Desserts</div>
-          <div class="chips" data-mode="multi" data-field="menuPicks">
-            <button type="button" class="chip" data-name="Chocolate Coffee Mousse (450)">Chocolate Coffee Mousse<small>450</small></button>
-            <button type="button" class="chip" data-name="Chocolate Marquise (440)">Chocolate Marquise<small>440</small></button>
-            <button type="button" class="chip" data-name="Pecan Pie (440)">Pecan Pie<small>440</small></button>
-            <button type="button" class="chip" data-name="Salted Caramel Cheesecake (330)">Salted Caramel Cheesecake<small>330</small></button>
-            <button type="button" class="chip" data-name="Espresso Crème Brûlée (275)">Espresso Crème Brûlée<small>275</small></button>
-            <button type="button" class="chip" data-name="New Zealand Ice Cream (265)">New Zealand Ice Cream<small>265</small></button>
-          </div>
-        </div>
-      </details>
-
-      <label class="ui field-label" for="special-note">Notes / Allergies / Cravings</label>
-      <input id="special-note" class="ui note-input" type="text" placeholder="Any allergies, dietary requests, or food cravings for Megamall / 22 Prime?" />
-
-      <div id="summary-box" class="ui summary-box"></div>
-
-      <div class="actions">
-        <button type="button" class="btn-yes" id="btn-copy">Copy Reply</button>
-        <button type="button" class="btn-secondary" id="btn-share">Share</button>
-      </div>
-      <div id="copy-feedback" class="ui" style="margin-top:8px; font-size:12px; color:#6e1530; min-height:18px;"></div>
-    </section>
-
-    <div class="signoff">Always yours, Alecxis</div>
-  </main>
-
-  <script>
-    (function initHearts() {
-      const container = document.getElementById('hearts-bg');
-      const glyphs = ['♥', '♡', '❤'];
-      const palette = [
-        'rgba(248, 223, 229, 0.34)',
-        'rgba(229, 134, 158, 0.30)',
-        'rgba(199, 154, 91, 0.32)'
-      ];
-      for (let i = 0; i < 18; i++) {
-        const el = document.createElement('span');
-        el.className = 'heart';
-        el.textContent = glyphs[i % glyphs.length];
-        const x = ((i * 5.7 + (i % 3) * 2.1) % 96) + 2;
-        el.style.setProperty('--x', `${x}%`);
-        el.style.setProperty('--size', `${14 + (i % 5) * 5}px`);
-        el.style.setProperty('--dur', `${12 + (i % 6) * 2.8}s`);
-        el.style.setProperty('--delay', `${-(i * 1.4)}s`);
-        el.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 9)}px`);
-        el.style.setProperty('--alpha', `${(0.22 + (i % 4) * 0.08).toFixed(2)}`);
-        el.style.setProperty('--rot', `${(i % 2 === 0 ? -1 : 1) * (6 + (i % 3) * 4)}deg`);
-        el.style.setProperty('--color', palette[i % palette.length]);
-        container.appendChild(el);
-      }
-    })();
-
-    (function initAudio() {
-      const bgMusic = document.getElementById('bg-music');
-      const btnMusic = document.getElementById('btn-music');
-      if (!bgMusic || !btnMusic) return;
-
-      const syncLabel = () => {
-        btnMusic.textContent = bgMusic.paused ? 'Play Song ♥' : 'Pause Song';
-      };
-
-      btnMusic.addEventListener('click', async () => {
-        try {
-          if (bgMusic.paused) {
+        async function tryPlayMusic(showHintOnBlock = false) {
             bgMusic.muted = false;
-            await bgMusic.play();
-          } else {
-            bgMusic.pause();
-          }
-        } catch {
-          btnMusic.textContent = 'Tap again to play';
-          return;
+            bgMusic.volume = 0.65;
+            try {
+                if (bgMusic.readyState === 0) bgMusic.load();
+                await bgMusic.play();
+                userPaused = false;
+                updateMusicUI(true);
+                return true;
+            } catch (err) {
+                updateMusicUI(false);
+                if (bgMusic.error) {
+                    setMusicStatus(`Audio error ${bgMusic.error.code} — check MP3`);
+                } else if (showHintOnBlock) {
+                    setMusicStatus('Tap anywhere for sound');
+                }
+                return false;
+            }
         }
-        syncLabel();
-      });
 
-      bgMusic.addEventListener('play', syncLabel);
-      bgMusic.addEventListener('pause', syncLabel);
-    })();
-
-    const state = { rsvp: 'PENDING' };
-
-    function setRSVP(choice) {
-      state.rsvp = choice;
-      document.getElementById('btn-yes').classList.toggle('active', choice === 'YES');
-      document.getElementById('btn-no').classList.toggle('active', choice === 'NO');
-      const banner = document.getElementById('rsvp-banner');
-      banner.style.display = 'block';
-      banner.textContent = choice === 'YES'
-        ? 'It’s a date ♥ Prep 3–4:30 PM, leave 4:30 PM, 22 Prime 6 PM, Megamall 8–8:30 PM, Avengers: Doomsday 9:30 PM.'
-        : 'No pressure at all—tap Copy Reply so we can adjust.';
-      renderSummary();
-    }
-
-    function getSelectedByField(field) {
-      const names = [];
-      document.querySelectorAll(`.chips[data-field="${field}"] .chip.selected`).forEach(btn => {
-        names.push(btn.dataset.name || btn.textContent.trim());
-      });
-      return names;
-    }
-
-    function buildMessage() {
-      const note = document.getElementById('special-note').value.trim();
-      const rsvpText = state.rsvp === 'YES'
-        ? 'YES, see you at 22 Prime ♥'
-        : state.rsvp === 'NO'
-          ? 'Raincheck / adjust timing'
-          : 'Still deciding';
-      const mainChoice = getSelectedByField('mainChoice')[0] || 'None';
-      const doneness = getSelectedByField('doneness')[0] || 'None';
-      const sides = getSelectedByField('sides');
-      const sauce = getSelectedByField('sauce')[0] || 'None';
-      const menuPicks = getSelectedByField('menuPicks');
-
-      return [
-        '1st Anniversary RSVP & Menu Picks — Aly',
-        `Going: ${rsvpText}`,
-        'Schedule: 3:00–4:30 PM prep • 4:30 PM leave • 6:00 PM 22 Prime • 8:00–8:30 PM Megamall • 9:30 PM Doomsday',
-        `Main Choice: ${mainChoice} (${doneness})`,
-        `Sides (Unlisteak): ${sides.join(', ') || 'None'}`,
-        `Sauce: ${sauce}`,
-        `Menu Picks: ${menuPicks.join(', ') || 'None extra'}`,
-        note ? `Notes: ${note}` : ''
-      ].filter(Boolean).join('\n');
-    }
-
-    function renderSummary() {
-      document.getElementById('summary-box').textContent = buildMessage();
-    }
-
-    function handleChipSelection(chip) {
-      const group = chip.closest('.chips');
-      if (!group) return;
-      const mode = group.dataset.mode;
-
-      if (mode === 'single') {
-        group.querySelectorAll('.chip').forEach(btn => btn.classList.remove('selected'));
-        chip.classList.add('selected');
-      } else if (mode === 'max2') {
-        if (chip.classList.contains('selected')) {
-          chip.classList.remove('selected');
-        } else {
-          const selected = Array.from(group.querySelectorAll('.chip.selected'));
-          if (selected.length >= 2) selected[0].classList.remove('selected');
-          chip.classList.add('selected');
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                userPaused = false;
+                tryPlayMusic(true);
+            } else {
+                userPaused = true;
+                bgMusic.pause();
+                updateMusicUI(false);
+            }
         }
-      } else {
-        chip.classList.toggle('selected');
-      }
 
-      renderSummary();
-    }
-
-    function copyWithIOSFallback(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.top = '0';
-      textarea.style.left = '-9999px';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-
-      textarea.focus();
-      textarea.select();
-      textarea.setSelectionRange(0, text.length);
-
-      let copied = false;
-      try {
-        copied = document.execCommand('copy');
-      } catch {
-        copied = false;
-      }
-      document.body.removeChild(textarea);
-      return copied;
-    }
-
-    async function copyReply() {
-      const text = buildMessage();
-      const feedback = document.getElementById('copy-feedback');
-
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(text);
-          feedback.textContent = 'Copied! Paste it into Messenger, SMS, or Viber.';
-          return;
-        } catch {}
-      }
-
-      if (copyWithIOSFallback(text)) {
-        feedback.textContent = 'Copied! Paste it into Messenger, SMS, or Viber.';
-        return;
-      }
-
-      const summaryBox = document.getElementById('summary-box');
-      try {
-        const range = document.createRange();
-        range.selectNodeContents(summaryBox);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-      } catch {}
-      feedback.textContent = 'Summary highlighted—tap Copy from the iOS menu, then paste into chat.';
-    }
-
-    document.getElementById('btn-yes').addEventListener('click', () => setRSVP('YES'));
-    document.getElementById('btn-no').addEventListener('click', () => setRSVP('NO'));
-
-    const menuSection = document.getElementById('menu-section');
-    let touchHandledChip = null;
-
-    menuSection.addEventListener('touchend', (e) => {
-      const chip = e.target.closest('.chip');
-      if (!chip) return;
-      touchHandledChip = chip;
-      handleChipSelection(chip);
-    }, { passive: true });
-
-    menuSection.addEventListener('click', (e) => {
-      const chip = e.target.closest('.chip');
-      if (!chip) return;
-      if (touchHandledChip === chip) {
-        touchHandledChip = null;
-        return;
-      }
-      handleChipSelection(chip);
-    });
-
-    document.getElementById('special-note').addEventListener('input', renderSummary);
-    document.getElementById('btn-copy').addEventListener('click', copyReply);
-
-    document.getElementById('btn-share').addEventListener('click', async () => {
-      const text = buildMessage();
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: '1st Anniversary RSVP', text });
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
+        function unlockAudioOnce() {
+            ensureBackgroundVideoPlaying();
+            if (userPaused || !bgMusic.paused) return;
+            tryPlayMusic(false).then((started) => {
+                if (started) {
+                    document.removeEventListener('pointerdown', unlockAudioOnce);
+                    document.removeEventListener('keydown', unlockAudioOnce);
+                }
+            });
         }
-      }
-      await copyReply();
-    });
 
-    renderSummary();
-  </script>
+        window.addEventListener('DOMContentLoaded', () => {
+            ensureBackgroundVideoPlaying();
+            tryPlayMusic(true);
+        });
+
+        document.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+        document.addEventListener('keydown', unlockAudioOnce);
+
+        bgMusic.addEventListener('play', () => updateMusicUI(true));
+        bgMusic.addEventListener('pause', () => updateMusicUI(false));
+        bgMusic.addEventListener('error', () => {
+            const code = bgMusic.error ? bgMusic.error.code : '?';
+            updateMusicUI(false);
+            setMusicStatus(`Audio error ${code} — check MP3`);
+        });
+
+        // Floating background hearts generator
+        const heartsContainer = document.getElementById('hearts-container');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '<i class="fa-solid fa-heart"></i>';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 16 + 12) + 'px';
+            const duration = Math.random() * 4 + 4;
+            heart.style.animationDuration = duration + 's';
+            heartsContainer.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+        setInterval(createHeart, 600);
+
+        // Reason Modal Data
+        const reasonData = [
+            {
+                icon: '<i class="fa-solid fa-ruler-vertical"></i>',
+                title: "4'11 & Little Details",
+                text: "At 4'11 with no freckles, every little detail about you—your smile, your warmth, the way you look at me—is deeply endearing to me."
+            },
+            {
+                icon: '<i class="fa-solid fa-bolt"></i>',
+                title: "Your Brilliant Mind & ADHD Spark",
+                text: "You can be impatient sometimes, but you study so hard and are fiercely goal-oriented. Your fast-moving, brilliant ADHD mind keeps life vibrant, and your dedication inspires me every single day."
+            },
+            {
+                icon: '<i class="fa-solid fa-heart-pulse"></i>',
+                title: "Soft Heart & Deep Acceptance",
+                text: "Even when you get fierce, annoyed, or mad, you have the softest heart underneath. Despite our 8-year age gap and my own insecurities, you accepted and loved all of me completely."
+            }
+        ];
+
+        function openReasonModal(index) {
+            const modal = document.getElementById('reason-modal');
+            document.getElementById('modal-icon').innerHTML = reasonData[index].icon;
+            document.getElementById('modal-title').innerText = reasonData[index].title;
+            document.getElementById('modal-text').innerText = reasonData[index].text;
+            modal.classList.remove('hidden');
+        }
+
+        function closeReasonModal() {
+            document.getElementById('reason-modal').classList.add('hidden');
+        }
+
+        // Love Meter / Heart Explosion
+        const loveQuotes = [
+            "❤️ 'My eyes were fixated on you at the gym before you even knew it, Aly!'",
+            "🌹 'Despite the 8-year gap and my insecurities, you chose to love me completely.'",
+            "✨ 'From your fierce moments to your soft heart, you are my absolute favorite person.'",
+            "🎶 'Even when things didn't go as planned, my feelings deepened until you became my whole world.'"
+        ];
+
+        function triggerLoveExplosion() {
+            const msgBox = document.getElementById('love-message-box');
+            const randomQuote = loveQuotes[Math.floor(Math.random() * loveQuotes.length)];
+            msgBox.innerHTML = randomQuote;
+            msgBox.classList.remove('hidden');
+
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const burstHeart = document.createElement('div');
+                    burstHeart.className = 'fixed text-romanticPink pointer-events-none z-50';
+                    burstHeart.innerHTML = '<i class="fa-solid fa-heart"></i>';
+                    const startX = window.innerWidth / 2;
+                    const startY = window.innerHeight / 2;
+                    burstHeart.style.left = startX + 'px';
+                    burstHeart.style.top = startY + 'px';
+                    burstHeart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+
+                    document.body.appendChild(burstHeart);
+
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 200 + 50;
+                    const targetX = startX + Math.cos(angle) * distance;
+                    const targetY = startY + Math.sin(angle) * distance;
+
+                    burstHeart.animate([
+                        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                        { transform: `translate(${targetX - startX}px, ${targetY - startY}px) scale(1.5)`, opacity: 0 }
+                    ], {
+                        duration: 1000,
+                        easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+                    });
+
+                    setTimeout(() => burstHeart.remove(), 1000);
+                }, i * 30);
+            }
+        }
+    </script>
 </body>
 </html>
-
-```
